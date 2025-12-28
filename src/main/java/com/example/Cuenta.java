@@ -1,16 +1,24 @@
 package com.example;
 
-public class Cuenta {
-    private double saldo;
-    private double pin;
+import java.util.ArrayList;
 
-    public Cuenta(double saldoInicial, int pin) {
-        this.saldo = saldoInicial;
+public class Cuenta {
+    private int numeroCuenta;
+    private double saldo;
+    private int pin;
+
+    public Cuenta(int numeroCuenta, int pin, double saldo) {
+        this.numeroCuenta = numeroCuenta;
         this.pin = pin;
+        this.saldo = saldo;
     }
 
-    public boolean validarPin(int pinIngresado) {
-        return this.pin == pinIngresado;
+    public int getNumeroCuenta() {
+        return numeroCuenta;
+    }
+
+    public int getPin() {
+        return pin;
     }
 
     public double getSaldo() {
@@ -29,12 +37,15 @@ public class Cuenta {
 
     public void retirar(double retiro) {
         if (retiro <= 0) {
+            System.out.println("-------------------------------------------");
             System.out.println("Monto invalido.");
         } else if (retiro > saldo) {
+            System.out.println("-------------------------------------------");
             System.out.println("Saldo insuficiente.");
             System.out.println("El saldo actual es de: " + saldo);
         } else {
             saldo -= retiro;
+            System.out.println("-------------------------------------------");
             System.out.println("Monto retirado.");
             System.out.println("El saldo actual es de: " + saldo);
         }
